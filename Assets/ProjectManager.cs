@@ -7,9 +7,18 @@ using TMPro;
 [System.Serializable]
 public class Item
 {
-    public GameObject prefab;   // Drag a prefab here
-    public bool isKitchen;      // Tick = kitchen item (correct answer S)
-                                // Untick = tool (correct answer L)
+    public GameObject prefab;     // Drag a prefab here
+    public bool isKitchen;        // Tick = kitchen item (correct answer S)
+                                  // Untick = tool (correct answer L)
+    public bool isDangerous;      // Tick = dangerous item (for later analysis)
+}
+
+// Conditions for one single trial
+public class Trial
+{
+    public Item item;
+    public bool isNear;
+    public string orientation;
 }
 
 // File name must be ProjectManager.cs
@@ -23,44 +32,97 @@ public class ProjectManager : MonoBehaviour
     public Item[] items = new Item[10];
 
     [Header("Settings")]
-    public string participantCode = "P001";
-    public float waitBetweenTrials = 1f;   // Seconds between objects
+    public string participantCode = "P001";   // Used only if no code is typed in
+    [Min(1)] public int repetitions = 1;      // Applies to every item
+    public float waitBetweenTrials = 1f;      // Seconds between trials
 
     [Header("UI")]
-    public TextMeshProUGUI instructionText;   // Optional: drag a TMP text here
+    public TextMeshProUGUI instructionText;   // Instruction text (inside the frame)
+    public TMP_InputField participantInput;   // Participant code field (optional)
 
     // Orientation conditions (names are written to the CSV)
+    // To use only two (e.g. right and left), remove one entry here
     private const string NORMAL = "normal";
     private const string ROTATION_Z_NEGATIVE = "rotZ_negated";
     private const string SCALE_X_NEGATIVE = "scaleX_negated";
     private readonly string[] orientations = { NORMAL, ROTATION_Z_NEGATIVE, SCALE_X_NEGATIVE };
 
     private readonly List<string[]> results = new List<string[]>();
+    private bool nameEntered = false;
 
     void Start()
     {
-        SetText("S: Kitchen item\nL: Tool\nPress a key when the object appears.");
-        StartCoroutine(RunTask());
+        StartCoroutine(StartTask());
     }
 
-    // Runs all trials in random order
-    IEnumerator RunTask()
+    // First ask for the participant code, then run the task
+    IEnumerator StartTask()
     {
-        List<Item> order = new List<Item>();
-        foreach (Item item in items)
+        if (participantInput != null)
         {
-            if (item.prefab != null) order.Add(item);
+            SetText("Write participant name and press Enter");
+            participantInput.gameObject.SetActive(true);
+
+            // Fires when the participant presses Enter inside the field
+            participantInput.onSubmit.AddListener(OnNameSubmitted);
+            participantInput.ActivateInputField();
+
+            // Wait here until a name has been entered
+            while (!nameEntered)
+                yield return null;
+
+            participantInput.onSubmit.RemoveListener(OnNameSubmitted);
+
+            // Hide the field so S and L are not typed into it during the task
+            participantInput.DeactivateInputField();
+            participantInput.gameObject.SetActive(false);
         }
 
-        Shuffle(order);
+        SetText("S: Kitchen item\nL: Tool\nPress a key when the object appears.");
+        yield return new WaitForSeconds(2f);   // Let the participant read the instructions
 
-        foreach (Item item in order)
+        yield return StartCoroutine(RunTask());
+    }
+
+    // Called when the participant presses Enter in the input field
+    void OnNameSubmitted(string typed)
+    {
+        typed = typed.Trim();
+        if (typed.Length > 0) participantCode = typed;
+        nameEntered = true;
+    }
+
+    // Builds every trial, shuffles them into one random block, and runs them
+    IEnumerator RunTask()
+    {
+        List<Trial> trials = new List<Trial>();
+
+        foreach (Item item in items)
         {
-            bool isNear = Random.value < 0.5f;
-            string orientation = orientations[Random.Range(0, orientations.Length)];
-            Transform target = isNear ? nearPosition : farPosition;
+            if (item.prefab == null) continue;
 
-            yield return StartCoroutine(ShowItem(item, target, isNear, orientation));
+            // Same number of repetitions for every item
+            for (int rep = 0; rep < repetitions; rep++)
+            {
+                // Every combination of distance and orientation
+                foreach (bool isNear in new bool[] { true, false })
+                {
+                    foreach (string orientation in orientations)
+                    {
+                        trials.Add(new Trial { item = item, isNear = isNear, orientation = orientation });
+                    }
+                }
+            }
+        }
+
+        // One single block: all trials mixed together
+        Shuffle(trials);
+
+        foreach (Trial trial in trials)
+        {
+            Transform target = trial.isNear ? nearPosition : farPosition;
+
+            yield return StartCoroutine(ShowItem(trial.item, target, trial.isNear, trial.orientation));
             yield return new WaitForSeconds(waitBetweenTrials);
         }
 
@@ -73,10 +135,13 @@ public class ProjectManager : MonoBehaviour
         // Create the copy with the prefab's own rotation and scale
         GameObject obj = Instantiate(item.prefab, target.position, item.prefab.transform.rotation);
 
+        // Freeze the copy BEFORE changing its scale, so the box collider never sees a negative scale
+        FreezeCopy(obj);
+
         // Change only the value this trial needs
         ApplyOrientation(obj.transform, orientation);
 
-        SetText("S: Kitchen item   |   L: Tool");
+        SetText("If you see Kitchen item press S  |  If you see Tool item press L");
 
         // Start the timer and wait for the answer
         float startTime = Time.time;
@@ -99,12 +164,25 @@ public class ProjectManager : MonoBehaviour
             participantCode,
             item.prefab.name,
             item.isKitchen ? "kitchen" : "tool",
+            item.isDangerous ? "dangerous" : "safe",
             isNear ? "near" : "far",
             orientation,
             response,
             correct ? "1" : "0",
             Mathf.RoundToInt(reactionMs).ToString()
         });
+    }
+
+    // Turns off physics on the copy so it stays exactly where it is shown
+    void FreezeCopy(GameObject obj)
+    {
+        // Colliders are not needed: the object is only displayed
+        foreach (Collider c in obj.GetComponentsInChildren<Collider>())
+            c.enabled = false;
+
+        // Kinematic: gravity and forces cannot move or tilt it
+        foreach (Rigidbody rb in obj.GetComponentsInChildren<Rigidbody>())
+            rb.isKinematic = true;
     }
 
     // Applies the chosen change. Everything else stays as the prefab has it.
@@ -127,13 +205,13 @@ public class ProjectManager : MonoBehaviour
         // NORMAL: no change
     }
 
-    // Fisher-Yates shuffle
-    void Shuffle(List<Item> list)
+    // Fisher-Yates shuffle, works for any list type
+    void Shuffle<T>(List<T> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
             int j = Random.Range(0, i + 1);
-            Item temp = list[i];
+            T temp = list[i];
             list[i] = list[j];
             list[j] = temp;
         }
@@ -145,8 +223,8 @@ public class ProjectManager : MonoBehaviour
         string timestamp = System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
 
         CSVYazici.Kaydet("task_" + participantCode + "_" + timestamp + ".csv",
-            new string[] { "participant", "item", "category", "distance", "orientation", "response", "correct", "rt_ms" },
-            results);
+        new string[] { "participant", "item", "category", "danger", "distance", "orientation", "response", "correct", "rt_ms" },
+    results);
 
         SetText("Task finished. Thank you.");
         Debug.Log("Task finished. Results saved.");

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3990380819308977541}
   - component: {fileID: 7627074439676966581}
   - component: {fileID: 5677673606856771577}
-  - component: {fileID: 8702700804213471350}
+  - component: {fileID: 3768578466370769061}
   m_Layer: 0
   m_Name: Tool_ hammer
   m_TagString: Untagged
@@ -27,14 +27,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972273344020572421}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.99568164, y: 0.06299399, z: 0.055708103, w: -0.03932543}
+  m_LocalRotation: {x: 0.99747807, y: 0.019685837, z: 0.05394737, w: -0.041708075}
   m_LocalPosition: {x: -0.0046327673, y: -0.011318141, z: -0.080628596}
   m_LocalScale: {x: 0.065, y: 0.065, z: 0.065}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7001424713299687246}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 184.895, y: -6.106018, z: -6.979004}
+  m_LocalEulerAnglesHint: {x: 184.895, y: -6.106018, z: -2}
 --- !u!33 &7627074439676966581
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -85,27 +85,33 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8702700804213471350
-BoxCollider:
+--- !u!54 &3768578466370769061
+Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972273344020572421}
-  m_Material: {fileID: 0}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &4735957446742289559
 GameObject:
   m_ObjectHideFlags: 0
@@ -115,7 +121,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7001424713299687246}
-  - component: {fileID: 9158587166389421634}
   m_Layer: 0
   m_Name: "\xC7eki\xE7 "
   m_TagString: Untagged
@@ -140,27 +145,6 @@ Transform:
   - {fileID: 5624691064003081924}
   m_Father: {fileID: 3990380819308977541}
   m_LocalEulerAnglesHint: {x: -178.402, y: 95.513, z: -0.5780029}
---- !u!65 &9158587166389421634
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4735957446742289559}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.2320019, y: 0.11055582, z: 1.7832094}
-  m_Center: {x: 0.45542365, y: -0.00869085, z: -0.09273127}
 --- !u!1 &6293400073734357240
 GameObject:
   m_ObjectHideFlags: 0

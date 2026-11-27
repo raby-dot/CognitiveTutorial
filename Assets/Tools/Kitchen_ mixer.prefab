@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4251390589229506688}
-  - component: {fileID: 8214558349896599647}
   m_Layer: 0
   m_Name: mixer 1
   m_TagString: Untagged
@@ -38,27 +37,6 @@ Transform:
   - {fileID: 3384981889108491803}
   m_Father: {fileID: 3363687435029317082}
   m_LocalEulerAnglesHint: {x: -82.664, y: 218.706, z: -15.897}
---- !u!65 &8214558349896599647
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 675926076072535448}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.010497646, y: 0.0016698207, z: 0.0014159807}
-  m_Center: {x: -0.006172016, y: 0.00062723376, z: 0.0014545373}
 --- !u!1 &822352334526573263
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,7 +547,7 @@ GameObject:
   - component: {fileID: 3363687435029317082}
   - component: {fileID: 5927105928354677051}
   - component: {fileID: 1332887836675008812}
-  - component: {fileID: 3895896653498824253}
+  - component: {fileID: -3309123643600249316}
   m_Layer: 0
   m_Name: Kitchen_ mixer
   m_TagString: Untagged
@@ -643,24 +621,30 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3895896653498824253
-BoxCollider:
+--- !u!54 &-3309123643600249316
+Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8994887729287310312}
-  m_Material: {fileID: 0}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
