@@ -242,13 +242,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.9063079, z: -0.42261827, w: 0}
-  m_LocalPosition: {x: 1.89, y: 8.25, z: 1.71}
+  m_LocalRotation: {x: 0.22414392, y: 0.8365163, z: -0.48296294, w: 0.12940955}
+  m_LocalPosition: {x: -2.18, y: 8.65, z: -0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 60, y: 180, z: 30}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -369,7 +369,7 @@ Transform:
   m_GameObject: {fileID: 1180705532}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.315727, z: 0.89625645}
+  m_LocalPosition: {x: 0, y: -0.388, z: 1.105}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -455,6 +455,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1430287055}
+  - component: {fileID: 1430287056}
   m_Layer: 0
   m_Name: ProjectManager
   m_TagString: Untagged
@@ -477,6 +478,44 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1430287056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430287054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d5918d3edd525e4697a03728b07450e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nearPosition: {fileID: 1180705533}
+  farPosition: {fileID: 1871351984}
+  items:
+  - prefab: {fileID: 476277150903767385, guid: 6587afd4c0b03624ab6767fa13caf240, type: 3}
+    isKitchen: 1
+  - prefab: {fileID: 8055642857060393633, guid: 29874e88a5375ab46b4a1d982815666e, type: 3}
+    isKitchen: 1
+  - prefab: {fileID: 8994887729287310312, guid: 693028ecb4004934ea0971ae1c7852ab, type: 3}
+    isKitchen: 1
+  - prefab: {fileID: 7903332566246481742, guid: 07d464dbba94abc43911cac476703a06, type: 3}
+    isKitchen: 1
+  - prefab: {fileID: 3903193597778838611, guid: 4ec269e44b119cc4a8a20b97361b152e, type: 3}
+    isKitchen: 1
+  - prefab: {fileID: 2290440605948832887, guid: de96a6f94da935d4ea5b78d10c2c038b, type: 3}
+    isKitchen: 0
+  - prefab: {fileID: 972273344020572421, guid: 97fc448faf6d1df45a6247c4e57f68a3, type: 3}
+    isKitchen: 0
+  - prefab: {fileID: 5522068956330494450, guid: 8ab137d67568ca7458aa4b43fe66ebb8, type: 3}
+    isKitchen: 0
+  - prefab: {fileID: 2395833029387146708, guid: d73ae15ba4ccd7748bf233528b5d1147, type: 3}
+    isKitchen: 0
+  - prefab: {fileID: 6115550871158525779, guid: 6bc32558c6802be4a811e68baf1566ec, type: 3}
+    isKitchen: 0
+  participantCode: P001
+  waitBetweenTrials: 1
+  instructionText: {fileID: 0}
 --- !u!1 &1871351983
 GameObject:
   m_ObjectHideFlags: 0
@@ -505,7 +544,7 @@ Transform:
   m_GameObject: {fileID: 1871351983}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.315727, z: -1.0937443}
+  m_LocalPosition: {x: 0, y: -0.378, z: -0.406}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -782,7 +821,7 @@ Transform:
   m_GameObject: {fileID: 7286550143958834671}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.22, y: -0.1, z: -0.389}
+  m_LocalPosition: {x: -0.22, y: -0.1, z: -0.468}
   m_LocalScale: {x: 1.4, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
