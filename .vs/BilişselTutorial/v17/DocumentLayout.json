@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\Data.cs||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Data.cs||{3B902123-F8A7-4915-9F01-361F908088D0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\ProjectManager.cs||{3B902123-F8A7-4915-9F01-361F908088D0}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\ProjectManager.cs||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\CSVYaz\u0131c\u0131.cs||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\CSVYaz\u0131c\u0131.cs||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\Data.cs||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Data.cs||{3B902123-F8A7-4915-9F01-361F908088D0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,30 +22,41 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "CSVYaz\u0131c\u0131.cs",
+              "DocumentMoniker": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\CSVYaz\u0131c\u0131.cs",
+              "RelativeDocumentMoniker": "Assets\\CSVYaz\u0131c\u0131.cs",
+              "ToolTip": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\CSVYaz\u0131c\u0131.cs",
+              "RelativeToolTip": "Assets\\CSVYaz\u0131c\u0131.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T15:36:30.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Data.cs",
               "DocumentMoniker": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\Data.cs",
               "RelativeDocumentMoniker": "Assets\\Data.cs",
               "ToolTip": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\Data.cs",
               "RelativeToolTip": "Assets\\Data.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAmwB4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T15:32:45.317Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T15:32:45.317Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "ProjectManager.cs",
               "DocumentMoniker": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\ProjectManager.cs",
               "RelativeDocumentMoniker": "Assets\\ProjectManager.cs",
               "ToolTip": "C:\\Users\\rabia\\OneDrive\\Desktop\\Bili\u015FselTutorial\\Assets\\ProjectManager.cs",
               "RelativeToolTip": "Assets\\ProjectManager.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAAmwI4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAowKAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T15:06:27.287Z",
               "EditorCaption": ""
