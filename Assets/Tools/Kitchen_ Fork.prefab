@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 4808603031138634797}
   - component: {fileID: 3888956160532946506}
   - component: {fileID: 4492125246612592858}
+  - component: {fileID: 1459298645560760753}
   m_Layer: 0
   m_Name: Kitchen_ Fork
-  m_TagString: Untagged
+  m_TagString: TaskItem
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27,14 +28,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 476277150903767385}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.094719864, y: -0, z: -0, w: 0.99550396}
-  m_LocalPosition: {x: 0, y: -0.205, z: -0.077}
+  m_LocalRotation: {x: 0.052335896, y: 0, z: 0, w: 0.9986295}
+  m_LocalPosition: {x: 0, y: 0, z: -0.077}
   m_LocalScale: {x: 0.065, y: 0.065, z: 0.065}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6557684467007074477}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 10.87, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 6, y: 0, z: 0}
 --- !u!33 &4808603031138634797
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -112,6 +113,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &1459298645560760753
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476277150903767385}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.99999994, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7428397215293815215
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,13 +160,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7428397215293815215}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06532031, y: 0.7040834, z: 0.70408326, w: -0.06532031}
-  m_LocalPosition: {x: -9.394611, y: -2.9800026, z: 7.9372964}
+  m_LocalRotation: {x: 0.034401476, y: 0.7005443, z: 0.70626944, w: -0.096113645}
+  m_LocalPosition: {x: -8.62, y: -2.5, z: 12.06}
   m_LocalScale: {x: 1900, y: 1900, z: 1900}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 4178091978683959729}
-  m_LocalEulerAnglesHint: {x: -90, y: 180, z: 10.600998}
+  m_LocalEulerAnglesHint: {x: -95.023, y: 100.601, z: 90}
 --- !u!33 &392898650430618740
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -353,8 +353,17 @@
 -r:"Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll"
 -analyzer:"C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/Tools/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll"
 -analyzer:"C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
-"Assets/CSVYazıcı.cs"
-"Assets/ProjectManager.cs"
+"Assets/Scripts/ChangeColorOnTouch.cs"
+"Assets/Scripts/Coroutine.cs"
+"Assets/Scripts/CSVYazıcı.cs"
+"Assets/Scripts/FadeOnTouch.cs"
+"Assets/Scripts/FirstPersonView.cs"
+"Assets/Scripts/HideOnTouch.cs"
+"Assets/Scripts/MovableObject.cs"
+"Assets/Scripts/PingPongMove.cs"
+"Assets/Scripts/ProjectManager.cs"
+"Assets/Scripts/TimedStimulus.cs"
+"Assets/Scripts/Touch.cs"
 -langversion:9.0
 /deterministic
 /optimize+
